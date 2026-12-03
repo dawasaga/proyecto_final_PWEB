@@ -1,0 +1,7 @@
+# Ignorar archivos del sistema y credenciales locales/remotas sensibles
+.DS_Store
+Thumbs.db
+*.log
+.env
+bookmanager/config/database.local.php
+screenshots/
