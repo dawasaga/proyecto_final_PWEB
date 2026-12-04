@@ -6,10 +6,10 @@ declare(strict_types=1);
  */
 class Database
 {
-    private string $host = 'localhost';
-    private string $dbName = 'dblibreria';
-    private string $username = 'root';
-    private string $password = '';
+    private string $host = 'sql106.byethost7.com';
+    private string $dbName = 'b7_43607916_proypweb';
+    private string $username = 'b7_43607916';
+    private string $password = 'kevin20251106';
     private ?PDO $conn = null;
 
     /**

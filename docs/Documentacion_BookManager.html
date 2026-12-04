@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentación Final — BookManager</title>
+    <style>
+        @page {
+            size: letter;
+            margin: 14mm 16mm;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #1f2937;
+            line-height: 1.45;
+            margin: 0;
+            padding: 0;
+            background: #f3f4f6;
+        }
+        .page {
+            width: 215.9mm;
+            min-height: 279.4mm;
+            margin: 12px auto;
+            padding: 14mm 16mm;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+        .page-break {
+            page-break-after: always;
+            break-after: page;
+        }
+        header.doc-header {
+            border-bottom: 3px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+        header.doc-header h1 {
+            margin: 0 0 4px 0;
+            font-size: 22px;
+            color: #0d6efd;
+        }
+        header.doc-header p {
+            margin: 0;
+            font-size: 13px;
+            color: #4b5563;
+        }
+        h2 {
+            font-size: 16px;
+            color: #111827;
+            border-left: 4px solid #0d6efd;
+            padding-left: 8px;
+            margin: 16px 0 8px 0;
+        }
+        h3 {
+            font-size: 14px;
+            color: #1f2937;
+            margin: 10px 0 4px 0;
+        }
+        p, li {
+            font-size: 12.5px;
+        }
+        table.info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0 14px 0;
+            font-size: 12.5px;
+        }
+        table.info-table th,
+        table.info-table td {
+            border: 1px solid #d1d5db;
+            padding: 7px 10px;
+            text-align: left;
+        }
+        table.info-table th {
+            background: #f8fafc;
+            width: 30%;
+            color: #111827;
+        }
+        .pending-box {
+            border: 2px dashed #9ca3af;
+            border-radius: 6px;
+            background: #f9fafb;
+            padding: 26px 16px;
+            text-align: center;
+            color: #4b5563;
+            font-size: 12.5px;
+            margin: 10px 0 14px 0;
+        }
+        .pending-badge {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #f59e0b;
+            border-radius: 4px;
+            padding: 2px 7px;
+            font-weight: 600;
+            font-size: 11.5px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        figure.shot {
+            margin: 0;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 6px;
+            background: #ffffff;
+        }
+        figure.shot img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        figure.shot figcaption {
+            margin-top: 5px;
+            font-size: 11px;
+            color: #4b5563;
+            text-align: center;
+        }
+        code {
+            background: #f3f4f6;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-family: Consolas, monospace;
+            font-size: 11.5px;
+        }
+        .arch-flow {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            text-align: center;
+            margin: 10px 0;
+        }
+        .footer-note {
+            margin-top: 18px;
+            padding-top: 8px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 11px;
+            color: #6b7280;
+            display: flex;
+            justify-content: space-between;
+        }
+        @media print {
+            body {
+                background: #ffffff;
+            }
+            .page {
+                width: auto;
+                min-height: auto;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="no-print" style="max-width: 215.9mm; margin: 12px auto 0; padding: 10px 14px; background: #e0f2fe; border: 1px solid #0284c7; border-radius: 6px; font-size: 13px;">
+        <strong>Cómo exportar a PDF (3 páginas):</strong> Presiona <code>Ctrl + P</code>, selecciona <em>Guardar como PDF</em>, tamaño <em>Carta (Letter)</em> y activa <em>Gráficos de fondo</em>.
+    </div>
+
+    <!-- PÁGINA 1 -->
+    <section class="page page-break">
+        <header class="doc-header">
+            <h1>BookManager — Sistema de Gestión de Librería</h1>
+            <p>Documentación Final del Proyecto | PHP 8, Programación Orientada a Objetos (POO), PDO, MySQL y Bootstrap 5</p>
+        </header>
+
+        <h2>1. Identificación del Proyecto</h2>
+        <table class="info-table">
+            <tr>
+                <th>Nombre del sistema</th>
+                <td>BookManager (CRUD de <code>tiendas</code> y <code>titulos</code> sobre <code>dblibreria</code>)</td>
+            </tr>
+            <tr>
+                <th>Tecnologías</th>
+                <td>PHP 8.3 (POO), PDO (sentencias preparadas), MySQL, Bootstrap 5 (SB Admin)</td>
+            </tr>
+            <tr>
+                <th>Repositorio GitHub</th>
+                <td><a href="https://github.com/dawasaga/proyecto_final_PWEB">https://github.com/dawasaga/proyecto_final_PWEB</a></td>
+            </tr>
+            <tr>
+                <th>URL Pública (InfinityFree)</th>
+                <td><span class="pending-badge">PENDIENTE</span> Completar con la URL pública asignada tras subir <code>deploy/bookmanager/</code> a <code>htdocs</code>.</td>
+            </tr>
+            <tr>
+                <th>Base de datos remota</th>
+                <td><code>if0_43607483_phpMyAdmin</code> en <code>sql209.infinityfree.com</code> (tablas: <code>publicadores</code>, <code>tiendas</code>, <code>titulos</code>)</td>
+            </tr>
+        </table>
+
+        <h2>2. Evidencia de Hosting y Base de Datos (InfinityFree)</h2>
+        <p>
+            Se preparó el paquete de despliegue en <code>deploy/bookmanager/</code> con las credenciales del servidor remoto
+            y el archivo <code>deploy/dblibreria_3tablas.sql</code> (3 publicadores, 7 tiendas y 18 títulos) listo para importar en phpMyAdmin.
+            <em>Nota: ocultar contraseñas en todas las capturas antes de exportar el PDF final.</em>
+        </p>
+
+        <div class="pending-box">
+            <strong>[Espacio para captura 1 — Panel de InfinityFree]</strong><br />
+            Insertar captura del sitio creado en InfinityFree mostrando el subdominio activo (sin mostrar contraseñas).
+        </div>
+
+        <div class="pending-box">
+            <strong>[Espacio para captura 2 — phpMyAdmin en InfinityFree]</strong><br />
+            Insertar captura de phpMyAdmin mostrando la base <code>if0_43607483_phpMyAdmin</code> con las tablas <code>publicadores</code>, <code>tiendas</code> y <code>titulos</code> importadas.
+        </div>
+
+        <div class="footer-note">
+            <span>BookManager — Documentación Final</span>
+            <span>Página 1 de 3</span>
+        </div>
+    </section>
+
+    <!-- PÁGINA 2 -->
+    <section class="page page-break">
+        <header class="doc-header">
+            <h1>Funcionamiento de los Módulos — Tiendas y Títulos</h1>
+            <p>Capturas de interfaz unificada con Dashboard Bootstrap 5 (entorno local verificado)</p>
+        </header>
+
+        <h2>3. Evidencia Visual de los Módulos</h2>
+        <p>
+            Todas las pantallas comparten la plantilla Dashboard basada en Bootstrap 5 (SB Admin) con menú lateral fijo
+            (<strong>Inicio</strong>, <strong>Tiendas</strong>, <strong>Títulos</strong>), tablas responsivas, formularios validados y confirmaciones de eliminación.
+        </p>
+
+        <div class="grid-2">
+            <figure class="shot">
+                <img src="../screenshots/01_inicio_dashboard.png" alt="Inicio del Dashboard BookManager" />
+                <figcaption><strong>Inicio:</strong> Panel principal con conteo en vivo (7 tiendas, 18 títulos, 3 editoriales).</figcaption>
+            </figure>
+
+            <figure class="shot">
+                <img src="../screenshots/02_tiendas_listado.png" alt="Listado de Tiendas" />
+                <figcaption><strong>Tiendas (CRUD):</strong> Listado completo con acciones de Crear, Editar y Eliminar.</figcaption>
+            </figure>
+
+            <figure class="shot">
+                <img src="../screenshots/06_titulos_listado.png" alt="Listado de Títulos" />
+                <figcaption><strong>Títulos (CRUD):</strong> Listado con <code>LEFT JOIN publicadores</code> para mostrar la editorial.</figcaption>
+            </figure>
+
+            <figure class="shot">
+                <img src="../screenshots/07_titulos_crear.png" alt="Formulario de creación de Títulos con selector dinámico" />
+                <figcaption><strong>Selector dinámico de editoriales:</strong> <code>&lt;select name="id_pub"&gt;</code> cargado desde MySQL.</figcaption>
+            </figure>
+        </div>
+
+        <p style="margin-top: 12px;">
+            <strong>Validaciones verificadas en servidor (PHP):</strong> rechazo de identificadores duplicados o inexistentes,
+            campos obligatorios vacíos, precios negativos, editoriales inexistentes en <code>publicadores</code>, conservación de valores
+            <code>NULL</code> en campos numéricos opcionales y preservación de fecha y hora (<code>DATETIME</code>) al editar.
+        </p>
+
+        <div class="footer-note">
+            <span>BookManager — Documentación Final</span>
+            <span>Página 2 de 3</span>
+        </div>
+    </section>
+
+    <!-- PÁGINA 3 -->
+    <section class="page">
+        <header class="doc-header">
+            <h1>Arquitectura Orientada a Objetos (POO) y Repositorio</h1>
+            <p>Estructura del proyecto, flujo de datos y enlaces de entrega</p>
+        </header>
+
+        <h2>4. Flujo y Estructura del Proyecto</h2>
+        <div class="arch-flow">
+            Usuario &rarr; Vista PHP (<code>views/</code>) &rarr; Modelo POO (<code>models/</code>) &rarr; PDO &rarr; MySQL (<code>dblibreria</code>)
+        </div>
+        <p>
+            Las vistas no ejecutan SQL directamente; toda lectura y escritura se encapsula en los modelos y la conexión se centraliza en <code>config/database.php</code>.
+        </p>
+
+        <h2>5. Componentes Principales</h2>
+        <table class="info-table">
+            <tr>
+                <th><code>config/database.php</code></th>
+                <td>Clase <code>Database</code> con credenciales privadas y método <code>getConnection(): PDO</code> (DSN <code>utf8mb4</code>, excepciones activas, <code>FETCH_ASSOC</code> y <code>EMULATE_PREPARES = false</code>).</td>
+            </tr>
+            <tr>
+                <th><code>models/Tienda.php</code></th>
+                <td>Clase <code>Tienda</code> con propiedades privadas para los 8 campos de <code>tiendas</code>, inyección de <code>PDO</code> por constructor y métodos <code>getAll()</code>, <code>getById()</code>, <code>create()</code>, <code>update()</code>, <code>delete()</code> y <code>validar()</code> usando sentencias preparadas.</td>
+            </tr>
+            <tr>
+                <th><code>models/Titulo.php</code></th>
+                <td>Clase <code>Titulo</code> con propiedades privadas para los 10 campos de <code>titulos</code>, inyección de <code>PDO</code>, CRUD completo con <code>LEFT JOIN publicadores</code>, <code>getPublicadores()</code> para el selector dinámico, <code>publicadorExiste()</code> y validación de tipos/fechas.</td>
+            </tr>
+            <tr>
+                <th><code>includes/</code> y <code>assets/</code></th>
+                <td><code>header.php</code> y <code>footer.php</code> unifican el Dashboard Bootstrap 5 (SB Admin v7.0.7 / Bootstrap 5.2.3) y la navegación lateral entre Inicio, Tiendas y Títulos.</td>
+            </tr>
+            <tr>
+                <th><code>views/tiendas/</code> y <code>views/titulos/</code></th>
+                <td>Vistas <code>index.php</code>, <code>crear.php</code>, <code>editar.php</code> y <code>eliminar.php</code> con procesamiento <code>POST</code> previo al HTML, escape con <code>htmlspecialchars()</code> y confirmación explícita para eliminar.</td>
+            </tr>
+        </table>
+
+        <h2>6. Enlaces de Entrega</h2>
+        <ul>
+            <li><strong>Repositorio GitHub:</strong> <a href="https://github.com/dawasaga/proyecto_final_PWEB">https://github.com/dawasaga/proyecto_final_PWEB</a> (sin credenciales reales de producción; <code>deploy/</code> y <code>screenshots/</code> excluidos en <code>.gitignore</code>).</li>
+            <li><strong>Aplicación publicada (InfinityFree):</strong> <span class="pending-badge">PENDIENTE DE DESPLIEGUE</span></li>
+        </ul>
+
+        <div class="footer-note">
+            <span>BookManager — Documentación Final</span>
+            <span>Página 3 de 3</span>
+        </div>
+    </section>
+
+</body>
+</html>
