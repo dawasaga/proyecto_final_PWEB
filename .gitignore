@@ -5,3 +5,4 @@ Thumbs.db
 .env
 bookmanager/config/database.local.php
 screenshots/
+deploy/
